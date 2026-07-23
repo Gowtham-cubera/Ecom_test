@@ -1,0 +1,14 @@
+{
+  "email": "dev_test_user@mailtest.com",
+  "password": "DevTest@123",
+  "validCredentials": [
+    {
+      "email": "cubera@gmail.com",
+      "password": "Test@123"
+    },
+    {
+      "email": "dev_demo@mailtest.com",
+      "password": "Demo@123"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "playwright-bdd-framework",
+  "version": "1.0.0",
+  "description": "Playwright + Cucumber BDD Automation Framework for AutomationExercise",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:signup": "cucumber-js --tags @signup",
+    "test:login": "cucumber-js --tags @login",
+    "test:product": "cucumber-js --tags @product",
+    "test:parallel": "cucumber-js --profile parallel",
+    "test:retry": "cucumber-js --profile retry",
+    "test:parallel-retry": "cucumber-js --profile parallelRetry",
+    "test:flaky": "cucumber-js --tags @flaky --retry 2",
+    "test:dev": "ENVIRONMENT=dev cucumber-js",
+    "test:staging": "ENVIRONMENT=staging cucumber-js",
+    "test:prod": "ENVIRONMENT=prod cucumber-js",
+    "test:dev:parallel": "ENVIRONMENT=dev cucumber-js --profile parallel",
+    "test:staging:parallel": "ENVIRONMENT=staging cucumber-js --profile parallel",
+    "test:prod:parallel": "ENVIRONMENT=prod cucumber-js --profile parallel",
+    "test:visual": "CREATE_VISUAL_BASELINES=true cucumber-js",
+    "test:visual-compare": "cucumber-js --tags @visual",
+    "report": "node utils/generateReport.js",
+    "report:screenshots": "node -e \"const { generateScreenshotReport } = require('./utils/screenshotReport'); generateScreenshotReport();\"",
+    "test:report": "cucumber-js && npm run report"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^10.3.1",
+    "@playwright/test": "^1.43.0",
+    "playwright": "^1.43.0",
+    "multiple-cucumber-html-reporter": "^3.6.0",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^8.4.1"
+  }
+}

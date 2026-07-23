@@ -1,0 +1,23 @@
+{
+  "productName": "Blue Top",
+  "productCategory": "Women > Tops",
+  "expectedPrice": "Rs. 500",
+  "availability": "In Stock",
+  "testProducts": [
+    {
+      "index": 0,
+      "name": "Blue Top",
+      "price": "Rs. 500"
+    },
+    {
+      "index": 1,
+      "name": "Fancy Green Top",
+      "price": "Rs. 700"
+    },
+    {
+      "index": 2,
+      "name": "Men Tshirt",
+      "price": "Rs. 400"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+name: Playwright BDD CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-bdd-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Run Playwright BDD suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      BASE_URL: ${{ secrets.BASE_URL }}
+      BROWSER: ${{ secrets.BROWSER || 'chromium' }}
+      HEADLESS: ${{ secrets.HEADLESS || 'true' }}
+      SLOW_MO: ${{ secrets.SLOW_MO || '0' }}
+      TIMEOUT: ${{ secrets.TIMEOUT || '30000' }}
+      SCREENSHOT_ON_FAILURE: ${{ secrets.SCREENSHOT_ON_FAILURE || 'true' }}
+      LOGIN_EMAIL: ${{ secrets.LOGIN_EMAIL }}
+      LOGIN_PASSWORD: ${{ secrets.LOGIN_PASSWORD }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Create .env file from GitHub secrets
+        shell: bash
+        run: |
+          cat > .env <<EOF
+          BASE_URL=${BASE_URL:-https://automationexercise.com}
+          BROWSER=${BROWSER:-chromium}
+          HEADLESS=${HEADLESS:-true}
+          SLOW_MO=${SLOW_MO:-0}
+          TIMEOUT=${TIMEOUT:-30000}
+          SCREENSHOT_ON_FAILURE=${SCREENSHOT_ON_FAILURE:-true}
+          LOGIN_EMAIL=${LOGIN_EMAIL}
+          LOGIN_PASSWORD=${LOGIN_PASSWORD}
+          EOF
+
+      - name: Run full Playwright BDD test suite
+        run: npm test
+
+      - name: Upload report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-bdd-reports
+          path: |
+            reports/
+            test-results/
+          if-no-files-found: warn

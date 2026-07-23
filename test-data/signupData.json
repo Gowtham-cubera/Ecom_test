@@ -1,0 +1,19 @@
+{
+  "title": "Mr",
+  "password": "Test@12345",
+  "dob": {
+    "day": "15",
+    "month": "June",
+    "year": "1995"
+  },
+  "firstName": "Test",
+  "lastName": "User",
+  "company": "TestCorp",
+  "address1": "123 Main Street",
+  "address2": "Apt 4B",
+  "country": "United States",
+  "state": "California",
+  "city": "Los Angeles",
+  "zipcode": "90001",
+  "mobileNumber": "9876543210"
+}
