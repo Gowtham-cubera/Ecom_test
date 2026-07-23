@@ -89,7 +89,7 @@ Then("Logout button should be displayed", async function () {
   console.log("✅ Verified: Logout button is displayed");
 });
 
-Then("User should be on the Home page after login", async function () {
+Then("User should be on the Home page after login to the website", async function () {
   await this.helpers.assertUrlContains("automationexercise.com");
   console.log("✅ Verified: User is on the Home page after login");
 });

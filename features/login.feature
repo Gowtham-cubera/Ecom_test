@@ -11,4 +11,4 @@ Feature: User Login
     Then User should be logged in successfully
     And Username should be visible on the page
     And Logout button should be displayed
-    And User should be on the Home page after login
+    And User should be on the Home page after login to the website

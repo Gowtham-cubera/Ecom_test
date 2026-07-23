@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🎭 Playwright BDD Automation Framework
 ### AutomationExercise.com | Playwright + Cucumber + JavaScript + POM
 
@@ -499,3 +500,6 @@ Automatic screenshots are captured and attached to reports:
 - [Cucumber.js Docs](https://cucumber.io/docs/cucumber/)
 - [Page Object Model Pattern](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/)
 - [BDD Best Practices](https://cucumber.io/docs/bdd/)
+=======
+# Ecom_test
+>>>>>>> 831db148c804cdf647a868047c8b31ea7245cca5
